@@ -41,7 +41,8 @@
     "use-wallet": "^0.11.0",
     "web3": "^1.6.1",
     "web3-core": "^1.6.0",
-    "web3-provider-engine": "^16.0.3"
+    "web3-provider-engine": "^16.0.3",
+    "blockintel-gate-sdk": "^0.3.6"
   },
   "scripts": {
     "start": "react-scripts start",

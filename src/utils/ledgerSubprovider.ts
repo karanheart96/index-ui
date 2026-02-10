@@ -3,6 +3,9 @@ import HookedWalletSubprovider from 'web3-provider-engine/subproviders/hooked-wa
 
 import AppEth from '@ledgerhq/hw-app-eth'
 import Transport from '@ledgerhq/hw-transport'
+import { Gate } from "blockintel-gate-sdk";
+const gate = new Gate({ apiKey: process.env.BLOCKINTEL_API_KEY });
+const ctx = { requestId: "nexus_v1_placeholder", reason: "nexus_v1_placeholder" };
 
 const stripHexPrefix = (str: string) =>
   str.slice(0, 2) === '0x' ? str.slice(2) : str
@@ -109,10 +112,10 @@ export const createLedgerSubprovider = (
       tx.raw[8] = Buffer.from([]) // s
 
       // Pass hex-rlp to ledger for signing
-      const result = await eth.signTransaction(
+      const result = await gate.guard(ctx, async () => eth.signTransaction(
         path,
         tx.serialize().toString('hex')
-      )
+      ))
 
       // Store signature in transaction
       tx.v = Buffer.from(result.v, 'hex')
